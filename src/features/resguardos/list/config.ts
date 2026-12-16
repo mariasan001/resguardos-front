@@ -10,6 +10,7 @@ export const SORT_KEYS = [
   "fechaAsignacion",
   "fechaActualizacion",
   "estatus",
+  "estatusOperativo",
 ] as const;
 
 export const LIST_CONFIG: Record<ResguardoListMode, ResguardoListConfig> = {
@@ -18,7 +19,7 @@ export const LIST_CONFIG: Record<ResguardoListMode, ResguardoListConfig> = {
     title: "Listado de resguardos",
     emptyTitle: "Aún no hay resguardos",
     emptyDescription: "Registra el primer resguardo para comenzar el seguimiento.",
-    noResultsDescription: "No se encontraron resguardos con los filtros actuales.",
+    noResultsDescription: "Sin resguardos para estos filtros",
     paginationLabel: "Paginación de resguardos",
     showStats: true,
     showCreateAction: true,

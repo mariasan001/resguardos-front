@@ -7,7 +7,8 @@ export type ResguardoListSortKey =
   | "adscripcion"
   | "fechaAsignacion"
   | "fechaActualizacion"
-  | "estatus";
+  | "estatus"
+  | "estatusOperativo";
 
 export interface ResguardoListSearchParams {
   q?: string;
@@ -16,6 +17,8 @@ export interface ResguardoListSearchParams {
   fechaAsignacion?: string;
   fechaActualizacion?: string;
   estado?: string;
+  /** Filtro local V11. No se envía al backend. */
+  estatusOperativo?: string;
   page?: string;
   size?: string;
   sort?: string;
@@ -47,6 +50,8 @@ export interface ResguardoListQuery {
   fechaActualizacion: string;
   /** Filtro de estatus en UI (vacío en bajas). */
   estado: string;
+  /** Filtro de clasificación operativa (TODOS = vacío). */
+  estatusOperativo: string;
   pageSize: number;
   sortKey: ResguardoListSortKey;
   sortDirection: SortDirection;

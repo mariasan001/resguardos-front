@@ -6,6 +6,10 @@ import type {
 } from "@/lib/types/api";
 import { FIXED_ASSIGN_USER_NAME } from "@/lib/constants/assigner";
 import {
+  getEstatusOperativoLabel,
+  normalizeEstatusOperativo,
+} from "@/lib/resguardos/estatus-operativo";
+import {
   formatDate,
   formatText,
   getEstadoLabel,
@@ -35,6 +39,20 @@ function getEstadoTone(estadoLabel: string): EstadoTone {
     case "Modificado":
       return "warning";
     case "Baja":
+      return "danger";
+    default:
+      return "neutral";
+  }
+}
+
+function getEstatusOperativoTone(value?: string | null): EstadoTone {
+  switch (normalizeEstatusOperativo(value)) {
+    case "PRINCIPAL":
+      return "success";
+    case "ASIGNADO":
+    case "PENDIENTE_ASIGNACION":
+      return "warning";
+    case "PENDIENTE_BAJA":
       return "danger";
     default:
       return "neutral";
@@ -144,6 +162,9 @@ export function buildResguardoSummary(
   resguardo: Resguardo,
 ): ResguardoSummaryData {
   const estadoLabel = getEstadoLabel(resguardo.idEstadoResguardo);
+  const estatusOperativoLabel = getEstatusOperativoLabel(
+    resguardo.estatusOperativo,
+  );
 
   const accessories: ResguardoAccessoryItem[] =
     resguardo.detalles?.map((detalle) => ({
@@ -165,6 +186,8 @@ export function buildResguardoSummary(
       inventario: formatValue(resguardo.idInventario),
       estadoLabel,
       estadoTone: getEstadoTone(estadoLabel),
+      estatusOperativoLabel,
+      estatusOperativoTone: getEstatusOperativoTone(resguardo.estatusOperativo),
       equipo: buildEquipoLabel(
         getMarcaLabel(resguardo.marca),
         resguardo.modelo?.descModelo,
@@ -196,6 +219,10 @@ export function buildResguardoSummary(
             value: formatText(resguardo.modelo?.descModelo, EMPTY_VALUE),
           },
           { label: "Numero de serie", value: formatValue(resguardo.numeroSerie) },
+          {
+            label: "Estatus operativo",
+            value: estatusOperativoLabel,
+          },
         ],
       },
       {

@@ -226,6 +226,7 @@ export function filterResguardos(
     adscripcion?: string;
     fechaAsignacion?: string;
     fechaActualizacion?: string;
+    estatusOperativo?: string;
   } = {},
 ) {
   const normalizedQuery = query.trim().toLowerCase();
@@ -233,10 +234,16 @@ export function filterResguardos(
   const adscripcionQuery = filters.adscripcion?.trim().toLowerCase() ?? "";
   const asignacionQuery = filters.fechaAsignacion?.trim() ?? "";
   const actualizacionQuery = filters.fechaActualizacion?.trim() ?? "";
+  const estatusOperativoQuery = filters.estatusOperativo?.trim() ?? "";
 
   return resguardos.filter((resguardo) => {
     const matchesEstado =
       !estado || String(resguardo.idEstadoResguardo ?? "") === estado;
+    const matchesEstatusOperativo =
+      !estatusOperativoQuery ||
+      estatusOperativoQuery === "TODOS" ||
+      (resguardo.estatusOperativo ?? "SIN_CLASIFICAR") ===
+        estatusOperativoQuery;
 
     const titular = (resguardo.usuarioTitular?.nombre ?? "").toLowerCase();
     const adscripcion = (
@@ -271,6 +278,7 @@ export function filterResguardos(
 
     return (
       matchesEstado &&
+      matchesEstatusOperativo &&
       matchesQuery &&
       matchesTitular &&
       matchesAdscripcion &&

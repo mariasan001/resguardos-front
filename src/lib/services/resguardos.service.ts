@@ -1,9 +1,21 @@
 import { ApiError } from "@/lib/api/errors";
+import type { EstatusOperativo } from "@/lib/resguardos/estatus-operativo";
 import type {
   CreateResguardoResponse,
   Resguardo,
   UploadResguardoFirmaResponse,
 } from "@/lib/types/api";
+
+export interface UpdateEstatusOperativoResponse {
+  id: number;
+  estatusOperativo: EstatusOperativo;
+}
+
+/** El alta y el PUT no deben enviar estatusOperativo (V11). */
+function withoutEstatusOperativo(payload: Resguardo): Resguardo {
+  const { estatusOperativo: _omit, ...rest } = payload;
+  return rest;
+}
 
 async function parsePayload(response: Response) {
   const contentType = response.headers.get("content-type") ?? "";
@@ -104,7 +116,7 @@ export function createResguardo(payload: Resguardo) {
       Accept: "application/json, text/plain;q=0.9, */*;q=0.8",
       "Content-Type": "application/json",
     },
-    body: JSON.stringify(payload),
+    body: JSON.stringify(withoutEstatusOperativo(payload)),
   }).then(async (response) => {
     const result = await parsePayload(response);
 
@@ -129,7 +141,7 @@ export function updateResguardo(id: number, payload: Resguardo) {
       Accept: "application/json, text/plain;q=0.9, */*;q=0.8",
       "Content-Type": "application/json",
     },
-    body: JSON.stringify(payload),
+    body: JSON.stringify(withoutEstatusOperativo(payload)),
   }).then(async (response) => {
     const result = await parsePayload(response);
 
@@ -147,6 +159,42 @@ export function updateResguardo(id: number, payload: Resguardo) {
     }
 
     return result as Resguardo;
+  });
+}
+
+export function updateEstatusOperativo(
+  id: number,
+  estatusOperativo: EstatusOperativo,
+) {
+  return fetch(`/api/resguardos/${id}/estatus-operativo`, {
+    method: "PATCH",
+    cache: "no-store",
+    headers: {
+      Accept: "application/json, text/plain;q=0.9, */*;q=0.8",
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ estatusOperativo }),
+  }).then(async (response) => {
+    const result = await parsePayload(response);
+
+    if (!response.ok) {
+      const message =
+        typeof result === "string" && result.trim()
+          ? result
+          : response.status === 400
+            ? "No fue posible actualizar el estatus. Vuelve a consultar el detalle."
+            : response.status === 401
+              ? "La sesión no es válida o ha expirado."
+              : response.status === 403
+                ? "No tienes permiso para cambiar el estatus operativo."
+                : response.status === 404
+                  ? "El resguardo ya no existe."
+                  : "No fue posible guardar el estatus operativo. Intenta de nuevo.";
+
+      throw new ApiError(message, response.status, result);
+    }
+
+    return result as UpdateEstatusOperativoResponse;
   });
 }
 

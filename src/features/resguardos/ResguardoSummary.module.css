@@ -36,11 +36,17 @@
   line-height: 1.1;
 }
 
+.heroBadges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.15rem;
+}
+
 .heroBadge {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  margin-top: 0.15rem;
   padding: 0.2rem 0.7rem;
   border-radius: var(--radius-pill);
   border: 1px solid transparent;

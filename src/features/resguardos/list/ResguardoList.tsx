@@ -5,10 +5,16 @@ import StatsOverview from "@/components/dashboard/StatsOverview";
 import DataTable from "@/components/ui/DataTable";
 import type { SortDirection } from "@/components/ui/DataTable";
 import EmptyState from "@/components/ui/EmptyState";
+import OperationalStatusBadge from "@/components/ui/OperationalStatusBadge";
 import StatusBadge from "@/components/ui/StatusBadge";
 import ColumnDateFilter from "@/features/resguardos/ColumnDateFilter";
 import ColumnSearch from "@/features/resguardos/ColumnSearch";
+import ColumnSelect from "@/features/resguardos/ColumnSelect";
 import ResguardoRowActions from "@/features/resguardos/ResguardoRowActions";
+import {
+  ESTATUS_OPERATIVO_LABELS,
+  ESTATUS_OPERATIVO_VALUES,
+} from "@/lib/resguardos/estatus-operativo";
 import type { Resguardo } from "@/lib/types/api";
 import { formatDate, formatTitleCase } from "@/lib/utils/format";
 import styles from "@/app/(resguardos-list)/resguardos/page.module.css";
@@ -21,6 +27,14 @@ import type {
   ResguardoListHrefState,
   ResguardoListSortKey,
 } from "./types";
+
+const ESTATUS_OPERATIVO_FILTER_OPTIONS = [
+  { value: "", label: "Todos" },
+  ...ESTATUS_OPERATIVO_VALUES.map((value) => ({
+    value,
+    label: ESTATUS_OPERATIVO_LABELS[value],
+  })),
+];
 
 interface ResguardoListProps {
   config: ResguardoListConfig;
@@ -118,6 +132,11 @@ export default function ResguardoList({
               param="fechaActualizacion"
               ariaLabel="Filtrar por fecha de actualización"
             />
+            <ColumnSelect
+              param="estatusOperativo"
+              ariaLabel="Filtrar por estatus operativo"
+              options={ESTATUS_OPERATIVO_FILTER_OPTIONS}
+            />
           </div>
         ) : null}
 
@@ -159,6 +178,12 @@ export default function ResguardoList({
                   <div>
                     <dt>Actualización</dt>
                     <dd>{formatDate(item.fechaActualizacion)}</dd>
+                  </div>
+                  <div>
+                    <dt>Estatus operativo</dt>
+                    <dd>
+                      <OperationalStatusBadge value={item.estatusOperativo} />
+                    </dd>
                   </div>
                 </dl>
               </li>
@@ -284,6 +309,23 @@ export default function ResguardoList({
                 align: "center",
                 render: (item) => (
                   <StatusBadge value={item.idEstadoResguardo} />
+                ),
+              },
+              {
+                key: "estatusOperativo",
+                header: "Estatus operativo",
+                sortable: true,
+                align: "center",
+                filter:
+                  scopedCount > 0 ? (
+                    <ColumnSelect
+                      param="estatusOperativo"
+                      ariaLabel="Filtrar por estatus operativo"
+                      options={ESTATUS_OPERATIVO_FILTER_OPTIONS}
+                    />
+                  ) : undefined,
+                render: (item) => (
+                  <OperationalStatusBadge value={item.estatusOperativo} />
                 ),
               },
               {

@@ -53,6 +53,7 @@ export type ApiCapability =
   | "readResguardo"
   | "listResguardos"
   | "updateResguardo"
+  | "updateEstatusOperativo"
   | "manageFirma"
   | "updateUserEmail"
   | "sendResguardoEmail"
@@ -67,6 +68,8 @@ const API_CAPABILITY_ROLES: Record<ApiCapability, readonly UserRole[]> = {
   /** GET /api/resguardos/all y /count: solo admin (matriz backend). */
   listResguardos: ADMIN_ONLY_ROLES,
   updateResguardo: ADMIN_ONLY_ROLES,
+  /** PATCH /api/resguardos/{id}/estatus-operativo: solo ADMIN. */
+  updateEstatusOperativo: ADMIN_ONLY_ROLES,
   manageFirma: OPERATIONAL_ROLES,
   updateUserEmail: OPERATIONAL_ROLES,
   sendResguardoEmail: OPERATIONAL_ROLES,

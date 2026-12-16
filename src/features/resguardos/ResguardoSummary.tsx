@@ -23,6 +23,9 @@ export interface ResguardoSummaryHero {
   inventario: string;
   estadoLabel: string;
   estadoTone: EstadoTone;
+  /** Clasificación operativa (V11), independiente del estado administrativo. */
+  estatusOperativoLabel?: string;
+  estatusOperativoTone?: EstadoTone;
   equipo: string;
   titular: string;
   titularHelper?: string;
@@ -53,6 +56,8 @@ function SummaryHero({
   inventario,
   estadoLabel,
   estadoTone,
+  estatusOperativoLabel,
+  estatusOperativoTone = "neutral",
   equipo,
   titular,
   titularHelper,
@@ -63,10 +68,18 @@ function SummaryHero({
       <div className={styles.heroIdentity}>
         <span className={styles.heroLabel}>Folio de inventario</span>
         <p className={styles.heroFolio}>{inventario}</p>
-        <span className={styles.heroBadge} data-tone={estadoTone}>
-          <span className={styles.heroBadgeDot} aria-hidden="true" />
-          {estadoLabel}
-        </span>
+        <div className={styles.heroBadges}>
+          <span className={styles.heroBadge} data-tone={estadoTone}>
+            <span className={styles.heroBadgeDot} aria-hidden="true" />
+            {estadoLabel}
+          </span>
+          {estatusOperativoLabel ? (
+            <span className={styles.heroBadge} data-tone={estatusOperativoTone}>
+              <span className={styles.heroBadgeDot} aria-hidden="true" />
+              {estatusOperativoLabel}
+            </span>
+          ) : null}
+        </div>
       </div>
 
       <dl className={styles.heroFacts}>

@@ -1,5 +1,9 @@
 import type { SortDirection } from "@/components/ui/DataTable";
 import type { Resguardo } from "@/lib/types/api";
+import {
+  normalizeEstatusOperativo,
+  parseFiltroEstatusOperativo,
+} from "@/lib/resguardos/estatus-operativo";
 import { getResguardos } from "@/lib/services/resguardos.server";
 import { getUsuarios } from "@/lib/services/usuarios.server";
 import { ESTADO_BAJA } from "@/lib/utils/resguardo-payload";
@@ -29,6 +33,8 @@ function getSortValue(resguardo: Resguardo, key: ResguardoListSortKey) {
       return resguardo.fechaActualizacion ?? "";
     case "estatus":
       return resguardo.idEstadoResguardo ?? 0;
+    case "estatusOperativo":
+      return normalizeEstatusOperativo(resguardo.estatusOperativo);
   }
 }
 
@@ -87,6 +93,10 @@ export function resolveListQuery(
     fechaAsignacion: params.fechaAsignacion ?? "",
     fechaActualizacion: params.fechaActualizacion ?? "",
     estado: config.lockedEstado || (params.estado ?? ""),
+    estatusOperativo:
+      parseFiltroEstatusOperativo(params.estatusOperativo) === "TODOS"
+        ? ""
+        : parseFiltroEstatusOperativo(params.estatusOperativo),
     pageSize: PAGE_SIZES.includes(requestedSize as (typeof PAGE_SIZES)[number])
       ? requestedSize
       : PAGE_SIZES[0],
@@ -120,6 +130,7 @@ export function buildListHref(
     fechaAsignacion: state.fechaAsignacion,
     fechaActualizacion: state.fechaActualizacion,
     estado: state.mode === "bajas" ? "" : state.estado,
+    estatusOperativo: state.estatusOperativo,
     size: state.pageSize,
     sort: state.sortKey,
     dir: state.sortDirection,
@@ -144,6 +155,9 @@ export function buildListHref(
   }
   if (state.mode === "all" && next.estado) {
     search.set("estado", String(next.estado));
+  }
+  if (String(next.estatusOperativo).trim()) {
+    search.set("estatusOperativo", String(next.estatusOperativo).trim());
   }
   if (Number(next.size) !== PAGE_SIZES[0]) {
     search.set("size", String(next.size));
@@ -184,6 +198,7 @@ export async function loadResguardoListData(
       adscripcion: query.adscripcion,
       fechaAsignacion: query.fechaAsignacion,
       fechaActualizacion: query.fechaActualizacion,
+      estatusOperativo: query.estatusOperativo,
     }),
     query.sortKey,
     query.sortDirection,
@@ -202,6 +217,7 @@ export async function loadResguardoListData(
       query.adscripcion.trim() ||
       query.fechaAsignacion ||
       query.fechaActualizacion ||
+      query.estatusOperativo ||
       (mode === "all" && query.estado),
   );
 

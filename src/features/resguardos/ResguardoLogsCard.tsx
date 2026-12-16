@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import { useState } from "react";
 
+import { getEstatusOperativoLabel } from "@/lib/resguardos/estatus-operativo";
 import type { ResguardoLog } from "@/lib/types/api";
 import { formatDate, getEstadoLabel } from "@/lib/utils/format";
 import styles from "@/features/resguardos/ResguardoLogsCard.module.css";
@@ -29,6 +30,8 @@ const FIELD_LABELS: Record<string, string> = {
   usuarioTitular: "Titular",
   fechaDevolucion: "Fecha de devolución",
   idEstadoResguardo: "Estado",
+  estatusOperativo: "Estatus operativo",
+  estatus_operativo: "Estatus operativo",
   telefono: "Teléfono",
   sistemaOperativo: "Sistema operativo",
   tipoBien: "Tipo de bien",
@@ -90,6 +93,14 @@ function formatLogValue(campo: string | undefined, value?: string | null) {
   if (campo === "idEstadoResguardo") {
     const estado = Number(text);
     return Number.isInteger(estado) ? getEstadoLabel(estado) : text;
+  }
+
+  if (
+    campo === "estatusOperativo" ||
+    campo === "estatus_operativo" ||
+    campo?.toLowerCase() === "estatusoperativo"
+  ) {
+    return getEstatusOperativoLabel(text);
   }
 
   if (isFirmaField(campo)) {

@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 
 import ResguardoCreateForm from "@/features/resguardos/ResguardoCreateForm";
@@ -155,9 +154,11 @@ export default async function NuevoResguardoPage({
         )
       : null;
 
-  if (isEditing && !preserveDraft && !editDraft?.editingResguardoId) {
-    notFound();
-  }
+  // Si falla la carga del borrador, no devolver 404 de la ruta /nuevo:
+  // se abre el alta y se avisa (evita el 404 intermitente al navegar/editar).
+  const editLoadFailed =
+    isEditing && !preserveDraft && !editDraft?.editingResguardoId;
+  const editingResguardo = Boolean(editDraft?.editingResguardoId);
 
   const sources = {
     usuarios: buildOptionsSource(
@@ -207,10 +208,10 @@ export default async function NuevoResguardoPage({
       <div className={styles.headerRow}>
         <div className={styles.heading}>
           <h1 className={styles.title}>
-            {isEditing ? "Editar resguardo" : "Nuevo resguardo"}
+            {editingResguardo ? "Editar resguardo" : "Nuevo resguardo"}
           </h1>
           <p className={styles.description}>
-            {isEditing
+            {editingResguardo
               ? "Actualiza la informacion del equipo y del responsable."
               : "Captura la informacion principal del equipo y del responsable."}
           </p>
@@ -223,6 +224,13 @@ export default async function NuevoResguardoPage({
           </Link>
         ) : null}
       </div>
+
+      {editLoadFailed ? (
+        <p className={styles.description} role="alert">
+          No fue posible cargar el resguardo {editId} para editar. Puedes
+          capturar uno nuevo o volver al listado.
+        </p>
+      ) : null}
 
       <section className={styles.formShell}>
         <ResguardoCreateForm

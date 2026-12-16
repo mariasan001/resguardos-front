@@ -1,9 +1,13 @@
+import { notFound } from "next/navigation";
+
+import EstatusOperativoEditor from "@/features/resguardos/EstatusOperativoEditor";
 import ResguardoDetailVerification from "@/features/resguardos/ResguardoDetailVerification";
 import ResguardoLogsCard from "@/features/resguardos/ResguardoLogsCard";
 import ResguardoRecordActions from "@/features/resguardos/ResguardoRecordActions";
 import ResguardoSummary from "@/features/resguardos/ResguardoSummary";
 import { requireSession } from "@/lib/auth/session";
 import { USER_ROLES } from "@/lib/auth/types";
+import { canEditEstatusOperativo } from "@/lib/resguardos/estatus-operativo";
 import { getAccesorios } from "@/lib/services/catalogos.service";
 import {
   getResguardoByIdServer,
@@ -19,13 +23,28 @@ interface ResguardoDetailPageProps {
   params: Promise<{ id: string }>;
 }
 
+/** Solo IDs numéricos. Evita tratar "nuevo" u otras rutas como detalle. */
+function resolveResguardoId(rawId: string) {
+  if (!/^\d+$/.test(rawId)) {
+    return null;
+  }
+
+  const id = Number(rawId);
+  return Number.isInteger(id) && id > 0 ? id : null;
+}
+
 export default async function ResguardoDetailPage({
   params,
 }: ResguardoDetailPageProps) {
   const { id } = await params;
+  const resguardoId = resolveResguardoId(id);
+
+  if (resguardoId === null) {
+    notFound();
+  }
+
   const session = await requireSession();
   const isAdmin = session.role === USER_ROLES.admin;
-  const resguardoId = Number(id);
 
   const [resguardo, accesorios, logsResult] = await Promise.all([
     getResguardoByIdServer(resguardoId),
@@ -45,6 +64,10 @@ export default async function ResguardoDetailPage({
   );
   const resolvedId = Number(resguardo.id ?? id);
   const canEdit = isAdmin && Number.isInteger(resolvedId);
+  const canEditOperativo =
+    isAdmin &&
+    Number.isInteger(resolvedId) &&
+    canEditEstatusOperativo(resguardo.idEstadoResguardo);
 
   return (
     <section className={styles.page}>
@@ -60,6 +83,12 @@ export default async function ResguardoDetailPage({
           editHref={canEdit ? `/resguardos/nuevo?edit=${resolvedId}` : undefined}
         />
       </div>
+
+      <EstatusOperativoEditor
+        resguardoId={resolvedId}
+        value={resguardo.estatusOperativo}
+        canEdit={canEditOperativo}
+      />
 
       <ResguardoSummary
         hero={summary.hero}

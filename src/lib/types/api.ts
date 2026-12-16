@@ -96,6 +96,14 @@ export interface DetalleResguardo {
   idModelo?: number;
 }
 
+/** Clasificación de uso del equipo (V11). Independiente del estado administrativo. */
+export type EstatusOperativo =
+  | "SIN_CLASIFICAR"
+  | "PRINCIPAL"
+  | "ASIGNADO"
+  | "PENDIENTE_ASIGNACION"
+  | "PENDIENTE_BAJA";
+
 export interface Resguardo {
   id?: number;
   ip?: string;
@@ -111,6 +119,8 @@ export interface Resguardo {
   usuarioTitular?: AppUser;
   fechaDevolucion?: string;
   idEstadoResguardo?: number;
+  /** Clasificación operativa del equipo. No sustituye a idEstadoResguardo. */
+  estatusOperativo?: EstatusOperativo | string;
   telefono?: string;
   fechaCreacion?: string;
   sistemaOperativo?: CatSo;
