@@ -1,0 +1,313 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  display: grid;
+  place-items: center;
+  padding: 1.25rem;
+  background:
+    radial-gradient(ellipse at top, rgba(122, 50, 72, 0.18), transparent 55%),
+    rgba(15, 23, 42, 0.42);
+  backdrop-filter: blur(8px);
+  animation: fadeIn 160ms ease-out;
+}
+
+.dialog {
+  width: min(34rem, 100%);
+  max-height: min(88vh, 40rem);
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 1.35rem;
+  background:
+    linear-gradient(180deg, #fff8f9 0%, var(--surface-card) 28%),
+    var(--surface-card);
+  box-shadow:
+    0 28px 70px rgba(15, 23, 42, 0.22),
+    0 0 0 1px rgba(122, 50, 72, 0.06);
+  animation: riseIn 200ms ease-out;
+}
+
+.header {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: 1.2rem 1.2rem 1rem;
+  border-bottom: 1px solid rgba(122, 50, 72, 0.1);
+}
+
+.headerAccent {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 0.28rem;
+  background: linear-gradient(
+    90deg,
+    var(--color-wine-700),
+    var(--color-wine-500),
+    #b56a7c
+  );
+}
+
+.headerCopy {
+  display: grid;
+  gap: 0.35rem;
+  min-width: 0;
+  padding-top: 0.2rem;
+}
+
+.kicker {
+  color: var(--color-wine-700);
+  font-size: 0.7rem;
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.title {
+  margin: 0;
+  color: var(--color-ink-900);
+  font-size: 1.22rem;
+  line-height: 1.2;
+  font-weight: var(--font-weight-semibold);
+}
+
+.subtitle {
+  margin: 0;
+  color: var(--color-ink-600);
+  font-size: 0.88rem;
+  line-height: 1.4;
+}
+
+.inventory {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  width: fit-content;
+  margin-top: 0.15rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--radius-pill);
+  background: rgba(122, 50, 72, 0.08);
+  color: var(--color-wine-700);
+  font-size: 0.78rem;
+  font-weight: var(--font-weight-semibold);
+}
+
+.closeButton {
+  width: 2.5rem;
+  height: 2.5rem;
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--surface-card);
+  color: var(--color-ink-700);
+  cursor: pointer;
+}
+
+.closeButton:hover {
+  background: var(--surface-muted);
+}
+
+.body {
+  min-height: 0;
+  overflow: auto;
+  padding: 1rem 1.2rem;
+  display: grid;
+  gap: 0.9rem;
+}
+
+.currentRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid rgba(122, 50, 72, 0.12);
+  border-radius: 0.95rem;
+  background: rgba(255, 255, 255, 0.72);
+}
+
+.currentLabel {
+  color: var(--color-ink-600);
+  font-size: 0.78rem;
+  font-weight: var(--font-weight-semibold);
+}
+
+.options {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.option {
+  width: 100%;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.8rem 0.9rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.95rem;
+  background: var(--surface-card);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 140ms ease,
+    background-color 140ms ease,
+    box-shadow 140ms ease,
+    transform 140ms ease;
+}
+
+.option:hover:not(:disabled) {
+  border-color: rgba(122, 50, 72, 0.28);
+  background: #fffafb;
+  transform: translateY(-1px);
+}
+
+.option[data-selected="true"] {
+  border-color: rgba(122, 50, 72, 0.45);
+  background: linear-gradient(180deg, #fff5f7, #ffffff);
+  box-shadow: 0 0 0 3px rgba(122, 50, 72, 0.1);
+}
+
+.option:disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.optionDot {
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 999px;
+  background: var(--tone, var(--color-ink-500));
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--tone, #64748b) 18%, transparent);
+}
+
+.optionCopy {
+  display: grid;
+  gap: 0.12rem;
+  min-width: 0;
+}
+
+.optionTitle {
+  color: var(--color-ink-900);
+  font-size: 0.92rem;
+  font-weight: var(--font-weight-semibold);
+}
+
+.optionHelp {
+  color: var(--color-ink-600);
+  font-size: 0.75rem;
+  line-height: 1.35;
+}
+
+.check {
+  color: var(--color-wine-700);
+}
+
+.locked {
+  display: grid;
+  gap: 0.45rem;
+  padding: 0.9rem 1rem;
+  border-radius: 0.95rem;
+  border: 1px dashed rgba(122, 50, 72, 0.28);
+  background: rgba(122, 50, 72, 0.04);
+  color: var(--color-ink-700);
+  font-size: 0.86rem;
+  line-height: 1.4;
+}
+
+.error {
+  margin: 0;
+  color: var(--color-danger-600);
+  font-size: 0.8rem;
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.65rem;
+  padding: 0.95rem 1.2rem 1.15rem;
+  border-top: 1px solid var(--border-subtle);
+  background: rgba(248, 250, 252, 0.9);
+}
+
+.secondaryButton,
+.primaryButton {
+  min-height: 2.65rem;
+  padding: 0 1.15rem;
+  border-radius: var(--radius-pill);
+  font-weight: var(--font-weight-semibold);
+  cursor: pointer;
+}
+
+.secondaryButton {
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-card);
+  color: var(--color-ink-800);
+}
+
+.primaryButton {
+  border: 0;
+  background: var(--color-button-700);
+  color: var(--color-white);
+}
+
+.primaryButton:hover:not(:disabled) {
+  background: var(--color-button-800);
+}
+
+.primaryButton:disabled,
+.secondaryButton:disabled {
+  cursor: progress;
+  opacity: 0.7;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes riseIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 40rem) {
+  .overlay {
+    padding: 0.75rem;
+    align-items: end;
+  }
+
+  .dialog {
+    width: 100%;
+    border-radius: 1.2rem 1.2rem 0.85rem 0.85rem;
+  }
+
+  .footer {
+    justify-content: stretch;
+  }
+
+  .secondaryButton,
+  .primaryButton {
+    flex: 1 1 auto;
+  }
+}

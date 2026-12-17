@@ -160,6 +160,7 @@ export function mapResguardoToPreviewDraft(
         : resguardo.idEstadoResguardo === 3
           ? "Baja"
           : "Entregado",
+    estatusOperativo: resguardo.estatusOperativo,
     tipoBienLabel: resguardo.tipoBien?.descTipoBien ?? "",
     modeloLabel: resguardo.modelo?.descModelo ?? "",
     sistemaOperativoLabel: resguardo.sistemaOperativo?.descSo ?? "",

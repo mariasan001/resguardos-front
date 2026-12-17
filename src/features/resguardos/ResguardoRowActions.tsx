@@ -15,6 +15,7 @@ import { notify } from "@/lib/utils/notify";
 
 import { buildPdfFileForResguardo } from "./row-actions/buildPdfFileForResguardo";
 import ResguardoActionsMenu from "./row-actions/ResguardoActionsMenu";
+import ResguardoEstatusOperativoModal from "./row-actions/ResguardoEstatusOperativoModal";
 import ResguardoSignatureModal from "./row-actions/ResguardoSignatureModal";
 import { useActionsMenu } from "./row-actions/useActionsMenu";
 import { useSignaturePad } from "./row-actions/useSignaturePad";
@@ -22,14 +23,19 @@ import { useSignaturePad } from "./row-actions/useSignaturePad";
 interface ResguardoRowActionsProps {
   id?: number;
   inventario?: string;
+  idEstadoResguardo?: number | null;
+  estatusOperativo?: string | null;
 }
 
 export default function ResguardoRowActions({
   id,
   inventario,
+  idEstadoResguardo,
+  estatusOperativo,
 }: ResguardoRowActionsProps) {
   const { wrapperRef, triggerRef, menuRef, open, setOpen, menuPosition } =
     useActionsMenu();
+  const [estatusOperativoOpen, setEstatusOperativoOpen] = useState(false);
   const [signatureOpen, setSignatureOpen] = useState(false);
   const [signatureDataUrl, setSignatureDataUrl] = useState<string | null>(null);
   const [signatureLoading, setSignatureLoading] = useState(false);
@@ -53,6 +59,20 @@ export default function ResguardoRowActions({
     active: signatureOpen && signatureCaptureOpen,
     onBeginStroke: () => setSignatureUploadError(null),
   });
+
+  function handleChangeEstatusOperativo() {
+    setOpen(false);
+
+    if (!hasValidId) {
+      notify.warning(
+        "Resguardo no disponible",
+        "Este registro aun no tiene un identificador valido.",
+      );
+      return;
+    }
+
+    setEstatusOperativoOpen(true);
+  }
 
   async function handleViewSignature() {
     setOpen(false);
@@ -259,8 +279,18 @@ export default function ResguardoRowActions({
         sendingEmail={sendingEmail}
         onClose={() => setOpen(false)}
         onViewSignature={handleViewSignature}
+        onChangeEstatusOperativo={handleChangeEstatusOperativo}
         onDownloadPdf={handleDownloadPdf}
         onSendEmail={handleSendEmail}
+      />
+
+      <ResguardoEstatusOperativoModal
+        open={estatusOperativoOpen}
+        resguardoId={hasValidId ? id : undefined}
+        inventario={inventario}
+        idEstadoResguardo={idEstadoResguardo}
+        estatusOperativo={estatusOperativo}
+        onClose={() => setEstatusOperativoOpen(false)}
       />
 
       <ResguardoSignatureModal

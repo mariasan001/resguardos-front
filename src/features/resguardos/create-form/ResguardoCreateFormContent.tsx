@@ -3,7 +3,9 @@
 import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 
+import EstatusOperativoEditor from "@/features/resguardos/EstatusOperativoEditor";
 import { findAssignerNeyemp } from "@/lib/constants/assigner";
+import { canEditEstatusOperativo } from "@/lib/resguardos/estatus-operativo";
 import type { SelectOptionsSource } from "@/lib/types/api";
 import { mergeUserOptionsWithUpdatedUsers } from "@/lib/utils/format";
 import { writePreviewResguardoDraft } from "@/lib/utils/resguardo-draft";
@@ -247,6 +249,16 @@ export function ResguardoCreateFormContent({
         isFieldInvalid={isFieldInvalid}
         updateField={updateField}
       />
+      {editingResguardoId ? (
+        <EstatusOperativoEditor
+          resguardoId={editingResguardoId}
+          value={initialDraft?.estatusOperativo}
+          canEdit={canEditEstatusOperativo(
+            Number(formValues.idEstadoResguardo),
+          )}
+          hint="Se guarda aparte del resto del formulario (no espera a Revisar cambios)."
+        />
+      ) : null}
       <ExtrasSection
         openKey={openSection}
         onToggle={setOpenSection}

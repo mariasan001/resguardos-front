@@ -224,6 +224,8 @@ export interface PreviewResguardoDraft {
   mac: string;
   idEstadoResguardo: string;
   estadoLabel: string;
+  /** Clasificación operativa V11; solo aplica al editar (PATCH aparte). */
+  estatusOperativo?: string;
   tipoBienLabel: string;
   modeloLabel: string;
   sistemaOperativoLabel: string;

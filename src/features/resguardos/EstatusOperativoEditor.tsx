@@ -19,12 +19,14 @@ interface EstatusOperativoEditorProps {
   resguardoId: number;
   value?: string | null;
   canEdit: boolean;
+  hint?: string;
 }
 
 export default function EstatusOperativoEditor({
   resguardoId,
   value,
   canEdit,
+  hint,
 }: EstatusOperativoEditorProps) {
   const router = useRouter();
   const [current, setCurrent] = useState<EstatusOperativo>(
@@ -46,7 +48,13 @@ export default function EstatusOperativoEditor({
           <p className={styles.hint}>
             No tienes permiso para cambiar esta clasificación.
           </p>
-        ) : null}
+        ) : (
+          <p className={styles.hint}>
+            Solo se puede cambiar si el estado administrativo es Entregado o
+            Modificado.
+          </p>
+        )}
+        {hint ? <p className={styles.hint}>{hint}</p> : null}
       </div>
     );
   }
@@ -115,6 +123,7 @@ export default function EstatusOperativoEditor({
       <label className={styles.label} htmlFor={`estatus-operativo-${resguardoId}`}>
         Estatus operativo
       </label>
+      {hint ? <p className={styles.hint}>{hint}</p> : null}
       <div className={styles.controls}>
         <select
           id={`estatus-operativo-${resguardoId}`}

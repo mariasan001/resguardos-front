@@ -31,7 +31,7 @@ export function ControlSection({
     <Section
       icon={<CalendarClock size={16} strokeWidth={1.9} />}
       title="Fechas y control"
-      description="Fecha de asignacion y estatus administrativo."
+      description="Fecha de asignacion y estatus administrativo (Entregado, Modificado o Baja)."
       sectionKey="control"
       openKey={openKey}
       onToggle={onToggle}

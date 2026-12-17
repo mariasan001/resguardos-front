@@ -167,6 +167,8 @@ export default function ResguardoList({
                     <ResguardoRowActions
                       id={item.id}
                       inventario={item.idInventario}
+                      idEstadoResguardo={item.idEstadoResguardo}
+                      estatusOperativo={item.estatusOperativo}
                     />
                   </div>
                 </div>
@@ -338,6 +340,8 @@ export default function ResguardoList({
                   <ResguardoRowActions
                     id={item.id}
                     inventario={item.idInventario}
+                    idEstadoResguardo={item.idEstadoResguardo}
+                    estatusOperativo={item.estatusOperativo}
                   />
                 ),
               },

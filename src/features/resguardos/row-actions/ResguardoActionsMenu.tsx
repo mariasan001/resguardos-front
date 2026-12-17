@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { createPortal } from "react-dom";
-import { Download, Eye, Mail, Signature, SquarePen } from "lucide-react";
+import { Download, Eye, Mail, Signature, SquarePen, Tags } from "lucide-react";
 import type { RefObject } from "react";
 
 import styles from "@/features/resguardos/ResguardoRowActions.module.css";
@@ -17,6 +17,7 @@ interface ResguardoActionsMenuProps {
   sendingEmail: boolean;
   onClose: () => void;
   onViewSignature: () => void;
+  onChangeEstatusOperativo: () => void;
   onDownloadPdf: () => void;
   onSendEmail: () => void;
 }
@@ -31,6 +32,7 @@ export default function ResguardoActionsMenu({
   sendingEmail,
   onClose,
   onViewSignature,
+  onChangeEstatusOperativo,
   onDownloadPdf,
   onSendEmail,
 }: ResguardoActionsMenuProps) {
@@ -79,6 +81,23 @@ export default function ResguardoActionsMenu({
         <span className={`${styles.menuItem} ${styles.menuItemDisabled}`}>
           <SquarePen size={15} strokeWidth={1.9} />
           Editar
+        </span>
+      )}
+
+      {hasValidId ? (
+        <button
+          type="button"
+          className={styles.menuItem}
+          role="menuitem"
+          onClick={onChangeEstatusOperativo}
+        >
+          <Tags size={15} strokeWidth={1.9} />
+          Cambiar estatus operativo
+        </button>
+      ) : (
+        <span className={`${styles.menuItem} ${styles.menuItemDisabled}`}>
+          <Tags size={15} strokeWidth={1.9} />
+          Cambiar estatus operativo
         </span>
       )}
 
